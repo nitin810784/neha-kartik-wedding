@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>शुभ विवाह · नेहा संग कार्तिक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Rozha+One&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#5a0f1c; --maroon2:#7d1527; --deep:#2b060d;
+    --gold:#d9a640; --gold2:#f6dc8f; --gold3:#a8741d;
+    --cream:#fff7e6; --ink:#3b0a12; --rose:#c2405a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Tiro Devanagari Hindi',serif; color:var(--cream);
+    background:var(--deep);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(217,166,64,.10), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(194,64,90,.12), transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d9a640' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3Cpath d='M40 30 Q46 40 40 50 Q34 40 40 30Z'/%3E%3C/g%3E%3C/svg%3E");
+    overflow-x:hidden; line-height:1.6;
+  }
+  .gold-text{
+    background:linear-gradient(100deg,var(--gold3) 0%,var(--gold2) 30%,#fff3c4 45%,var(--gold) 60%,var(--gold3) 100%);
+    background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shine 5s linear infinite;
+  }
+  @keyframes shine{to{background-position:200% center}}
+
+  /* ---------- Intro / Envelope ---------- */
+  #intro{
+    position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:radial-gradient(ellipse at center, var(--maroon2) 0%, var(--maroon) 45%, var(--deep) 100%);
+    transition:opacity 1s ease, visibility 1s;
+    text-align:center; padding:24px;
+  }
+  #intro.hide{opacity:0; visibility:hidden}
+  .mandala{width:min(78vw,340px); aspect-ratio:1; position:relative}
+  .mandala svg{width:100%; height:100%; animation:spin 60s linear infinite}
+  .mandala .center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center}
+  .mandala .om{font-family:'Yatra One'; font-size:clamp(56px,16vw,84px); line-height:1}
+  .mandala .ganesh{font-size:15px; letter-spacing:1px; color:var(--gold2); margin-top:6px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .intro-title{font-family:'Yatra One'; font-size:clamp(30px,8vw,44px); margin-top:22px}
+  .intro-sub{color:var(--gold2); opacity:.85; margin-top:4px; font-size:16px}
+  .open-btn{
+    margin-top:28px; font-family:'Yatra One'; font-size:20px; color:var(--maroon);
+    border:none; cursor:pointer; padding:14px 34px; border-radius:50px;
+    background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,var(--gold3));
+    box-shadow:0 0 0 3px rgba(246,220,143,.25), 0 10px 30px rgba(0,0,0,.45);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(246,220,143,0), 0 10px 30px rgba(0,0,0,.45); transform:scale(1.04)}}
+
+  /* ---------- Petals ---------- */
+  #petals{position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden}
+  .petal{position:absolute; top:-40px; width:14px; height:18px; border-radius:80% 0 80% 0;
+    background:linear-gradient(135deg,#ff8fa3,#c2405a); opacity:.85;
+    animation:fall linear forwards}
+  .petal.marigold{background:radial-gradient(circle,#ffd25c,#f39c12); border-radius:50%; width:12px; height:12px}
+  @keyframes fall{
+    0%{transform:translate(0,0) rotate(0)}
+    100%{transform:translate(var(--dx),110vh) rotate(720deg)}
+  }
+
+  /* ---------- Layout ---------- */
+  main{max-width:560px; margin:0 auto; padding:0 18px 40px}
+  section{padding:46px 0 10px; position:relative}
+  .card{
+    background:linear-gradient(180deg, rgba(125,21,39,.55), rgba(43,6,13,.75));
+    border:1px solid rgba(217,166,64,.45); border-radius:22px; padding:30px 22px;
+    position:relative; box-shadow:0 20px 50px rgba(0,0,0,.35), inset 0 0 40px rgba(217,166,64,.06);
+  }
+  .card::before{content:""; position:absolute; inset:7px; border:1px dashed rgba(217,166,64,.35); border-radius:16px; pointer-events:none}
+  .reveal{opacity:0; transform:translateY(30px); transition:all .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1; transform:none}
+  .divider{display:flex; align-items:center; justify-content:center; gap:10px; margin:18px auto; color:var(--gold)}
+  .divider span{height:1px; width:70px; background:linear-gradient(90deg,transparent,var(--gold))}
+  .divider span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+  h2{font-family:'Yatra One'; font-weight:400; text-align:center; font-size:30px}
+  .center{text-align:center}
+  .muted{color:#f3d9b0; opacity:.85}
+  .small{font-size:14.5px}
+
+  /* Hero */
+  .hero{min-height:100svh; display:flex; flex-direction:column; justify-content:center; text-align:center; padding-top:30px}
+  .shloka{color:var(--gold2); font-size:15px; opacity:.9}
+  .hero .label{margin-top:24px; letter-spacing:4px; font-family:'Cinzel Decorative'; font-size:13px; color:var(--gold)}
+  .shubh{font-family:'Yatra One'; font-size:clamp(54px,17vw,86px); line-height:1.15; margin:6px 0}
+  .names{display:flex; flex-direction:column; align-items:center; gap:0; margin-top:6px}
+  .name{font-family:'Rozha One'; font-size:clamp(46px,14vw,70px); line-height:1.15}
+  .name small{font-family:'Tiro Devanagari Hindi'; font-size:20px; color:var(--gold2); font-style:italic}
+  .weds{font-family:'Yatra One'; color:var(--rose); font-size:28px; position:relative; margin:2px 0}
+  .weds::before,.weds::after{content:"❦"; color:var(--gold); font-size:18px; margin:0 10px; vertical-align:middle}
+  .date-badge{
+    margin:26px auto 0; display:inline-flex; align-items:stretch; border:1px solid var(--gold); border-radius:14px; overflow:hidden
+  }
+  .date-badge div{padding:10px 16px}
+  .date-badge .d{font-family:'Rozha One'; font-size:42px; line-height:1; background:linear-gradient(135deg,var(--gold2),var(--gold3)); color:var(--maroon); display:flex; align-items:center}
+  .date-badge .m{text-align:left; font-size:18px; line-height:1.3; display:flex; flex-direction:column; justify-content:center}
+  .scroll-hint{margin-top:34px; font-size:13px; color:var(--gold2); opacity:.7; animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(8px)}}
+
+  /* Countdown */
+  .countdown{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px}
+  .cd{background:rgba(0,0,0,.25); border:1px solid rgba(217,166,64,.4); border-radius:14px; padding:12px 4px; text-align:center}
+  .cd b{display:block; font-family:'Rozha One'; font-size:30px; color:var(--gold2); line-height:1.1}
+  .cd span{font-size:13px; opacity:.85}
+
+  /* Invitation text */
+  .person{margin:10px 0 4px}
+  .person .title{font-size:15px; color:var(--gold2)}
+  .person .big{font-family:'Rozha One'; font-size:38px; line-height:1.2}
+  .person p{font-size:15px; opacity:.92}
+  .ke{font-family:'Yatra One'; color:var(--gold); font-size:22px; margin:14px 0}
+
+  /* Timeline */
+  .timeline{position:relative; margin-top:14px; padding-left:28px}
+  .timeline::before{content:""; position:absolute; left:9px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--gold),var(--rose),var(--gold))}
+  .ev{position:relative; margin-bottom:16px; padding:14px 16px; border-radius:14px; background:rgba(0,0,0,.22); border:1px solid rgba(217,166,64,.25)}
+  .ev::before{content:""; position:absolute; left:-26px; top:20px; width:14px; height:14px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px rgba(217,166,64,.25), 0 0 14px var(--gold)}
+  .ev.main{border-color:var(--gold); background:linear-gradient(135deg,rgba(194,64,90,.35),rgba(90,15,28,.4))}
+  .ev h3{font-family:'Yatra One'; font-weight:400; font-size:21px; color:var(--gold2)}
+  .ev .when{font-size:15px}
+  .ev .where{font-size:13.5px; opacity:.8; margin-top:2px}
+  .tag{display:inline-block; font-size:12px; padding:2px 10px; border-radius:20px; background:rgba(217,166,64,.18); color:var(--gold2); margin-bottom:6px}
+
+  /* Venue */
+  .venue-name{font-family:'Rozha One'; font-size:32px; line-height:1.25; margin-top:4px}
+  .map-btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:20px; text-decoration:none;
+    font-family:'Yatra One'; font-size:20px; color:var(--maroon);
+    padding:15px 30px; border-radius:50px;
+    background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,var(--gold3));
+    box-shadow:0 10px 26px rgba(0,0,0,.4); animation:pulse 2.4s ease-in-out infinite;
+  }
+  .map-btn svg{width:24px; height:24px}
+  .note{margin-top:20px; padding:14px; border-radius:14px; border:1px dashed var(--rose); background:rgba(194,64,90,.12); font-size:15px}
+
+  /* Family */
+  .fam-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+  .fam{background:rgba(0,0,0,.22); border:1px solid rgba(217,166,64,.25); border-radius:14px; padding:12px}
+  .fam.wide{grid-column:1 / -1}
+  .fam h4{font-family:'Yatra One'; font-weight:400; color:var(--gold2); font-size:17px; margin-bottom:4px}
+  .fam p{font-size:14px; line-height:1.55}
+  .fam .sub{font-size:12.5px; color:var(--gold); opacity:.9}
+  .families{font-family:'Rozha One'; font-size:30px; display:flex; align-items:center; justify-content:center; gap:14px}
+  .families i{font-style:normal; color:var(--rose); font-size:24px}
+
+  /* Contacts */
+  .contacts{display:flex; flex-direction:column; gap:10px; margin-top:16px}
+  .call{display:flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; color:var(--cream);
+    padding:12px; border:1px solid var(--gold); border-radius:40px; font-size:18px; background:rgba(217,166,64,.08)}
+  .call svg{width:20px; height:20px; fill:var(--gold2)}
+
+  .manuhar{background:linear-gradient(135deg,rgba(194,64,90,.28),rgba(217,166,64,.12)) !important; border-color:var(--gold) !important}
+  .manuhar-line{font-family:'Yatra One'; color:var(--gold2); font-size:18px !important; line-height:1.5 !important; text-align:center; margin:6px 0 10px}
+  .request{margin-top:20px; text-align:center; font-family:'Yatra One'; color:var(--gold2); font-size:17px;
+    border:1px solid var(--gold); border-radius:40px; padding:10px 14px}
+  footer{text-align:center; padding:40px 10px 30px}
+  footer .bye{font-family:'Yatra One'; font-size:28px}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important}
+    .reveal{opacity:1; transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ INTRO ============ -->
+<div id="intro">
+  <div class="mandala">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#f6dc8f"/><stop offset=".5" stop-color="#d9a640"/><stop offset="1" stop-color="#a8741d"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#g)" stroke-width="1.1">
+        <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="90" stroke-dasharray="2 4"/>
+        <circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="52" stroke-dasharray="1 3"/>
+      </g>
+      <g id="petalset" fill="none" stroke="url(#g)" stroke-width="1.1">
+        <path d="M100 8 Q112 30 100 44 Q88 30 100 8Z"/>
+        <path d="M100 18 Q106 30 100 38 Q94 30 100 18Z" fill="url(#g)" fill-opacity=".35"/>
+        <circle cx="100" cy="48" r="2" fill="url(#g)"/>
+      </g>
+      <g id="all"></g>
+    </svg>
+    <div class="center">
+      <div class="om gold-text">ॐ</div>
+      <div class="ganesh">।। श्री गणेशाय नमः ।।</div>
+    </div>
+  </div>
+  <div class="intro-title gold-text">शुभ विवाह निमंत्रण</div>
+  <div class="intro-sub">नेहा (ज्योति) संग कार्तिक</div>
+  <button class="open-btn" id="openBtn">✦ निमंत्रण खोलें ✦</button>
+</div>
+
+<div id="petals"></div>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="shloka">
+      मंगलम् भगवान विष्णुः मंगलम् गरुडध्वजः।<br>
+      मंगलम् पुण्डरीकाक्षः मंगलाय तनो हरिः॥
+    </div>
+    <div class="label">✦ SHUBH VIVAH ✦</div>
+    <div class="shubh gold-text">शुभ विवाह</div>
+    <div class="names">
+      <div class="name gold-text">नेहा <small>(ज्योति)</small></div>
+      <div class="weds">संग</div>
+      <div class="name gold-text">कार्तिक</div>
+    </div>
+    <div>
+      <div class="date-badge">
+        <div class="d">11</div>
+        <div class="m"><span>दिसम्बर 2026</span><span class="muted small">शुक्रवार</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint">नीचे स्क्रॉल करें ↓</div>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section class="reveal">
+    <div class="card center">
+      <h2 class="gold-text">शुभ घड़ी में शेष</h2>
+      <div class="countdown" id="countdown">
+        <div class="cd"><b id="cdD">--</b><span>दिन</span></div>
+        <div class="cd"><b id="cdH">--</b><span>घंटे</span></div>
+        <div class="cd"><b id="cdM">--</b><span>मिनट</span></div>
+        <div class="cd"><b id="cdS">--</b><span>सेकंड</span></div>
+      </div>
+      <p class="muted small" style="margin-top:12px" id="cdNote">स्वागत बारात · 11 दिसम्बर, सायं 7:15 बजे</p>
+    </div>
+  </section>
+
+  <!-- ============ INVITATION ============ -->
+  <section class="reveal">
+    <div class="card center">
+      <div class="shloka">
+        ॐ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः।<br>
+        निर्विघ्नं कुरु मे देव सर्व कार्येषु सर्वदा॥
+      </div>
+      <div class="divider"><span></span>❁<span></span></div>
+      <p>स्नेही स्वजन,<br>परमपिता परमेश्वर की असीम अनुकम्पा से<br>
+      <b style="color:var(--gold2)">श्रीमती मंजू देवी धर्मपत्नी स्व. श्री मुरारीलाल जी शर्मा</b><br>अपनी दोहिती</p>
+
+      <div class="person">
+        <div class="title">आयुष्मति</div>
+        <div class="big gold-text">नेहा (ज्योति)</div>
+        <p>सुपौत्री : श्रीमती गुलाबी देवी एवं स्व. श्री शंकरलाल जी शर्मा</p>
+        <p>सुपुत्री : श्रीमती सुमन देवी एवं स्व. श्री श्यामसुन्दर जी शर्मा</p>
+        <p class="muted">निवासी : सांवलोदा पुरोहितान (सीकर)</p>
+      </div>
+
+      <div class="divider"><span></span>♥<span></span></div>
+
+      <div class="person">
+        <div class="title">आयुष्मान्</div>
+        <div class="big gold-text">कार्तिक</div>
+        <p>सुपौत्र : स्व. श्रीमती भगवती देवी एवं स्व. श्री जगदीश प्रसाद जी तिवाड़ी</p>
+        <p>सुपुत्र : श्रीमती सुमन देवी एवं श्री नन्दलाल जी तिवाड़ी</p>
+        <p class="muted">निवासी : बसावा (झुन्झुनू)</p>
+      </div>
+
+      <div class="ke">के शुभ विवाह</div>
+      <p>की मधुर बेला पर वर-कन्या को स्नेहाशीष प्रदान करने हेतु आपको सादर आमंत्रित करती हैं।
+      आप सपरिवार पधारकर नवयुगल को स्नेहाशीष से अभिसिंचित कर हमें गौरवान्वित करें।</p>
+    </div>
+  </section>
+
+  <!-- ============ EVENTS ============ -->
+  <section class="reveal">
+    <h2 class="gold-text">संस्कार बेलाएँ</h2>
+    <div class="divider"><span></span>✦<span></span></div>
+    <div class="timeline">
+      <div class="ev">
+        <span class="tag">निवास स्थान</span>
+        <h3>श्री गणेश पूजन</h3>
+        <div class="when">बुधवार, 02 दिसम्बर 2026 · प्रातः 10:15 बजे</div>
+      </div>
+      <div class="ev">
+        <span class="tag">निवास स्थान</span>
+        <h3>हल्दी हाथ व बान</h3>
+        <div class="when">सोमवार, 07 दिसम्बर 2026 · प्रातः 11:15 बजे</div>
+      </div>
+      <div class="ev">
+        <span class="tag">विवाह स्थल</span>
+        <h3>चाक-भात</h3>
+        <div class="when">शुक्रवार, 11 दिसम्बर 2026 · दोपहर 1:15 बजे</div>
+      </div>
+      <div class="ev">
+        <span class="tag">विवाह स्थल</span>
+        <h3>स्वरुचि भोज</h3>
+        <div class="when">शुक्रवार, 11 दिसम्बर 2026 · दोपहर 3:15 बजे से</div>
+      </div>
+      <div class="ev main">
+        <span class="tag">विवाह स्थल</span>
+        <h3>स्वागत बारात</h3>
+        <div class="when">शुक्रवार, 11 दिसम्बर 2026 · सायं 7:15 बजे</div>
+      </div>
+      <div class="ev main">
+        <span class="tag">विवाह स्थल</span>
+        <h3>पाणिग्रहण संस्कार</h3>
+        <div class="when">शुक्रवार, 11 दिसम्बर 2026 · रात्रि शुभलग्नानुसार</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VENUE ============ -->
+  <section class="reveal">
+    <div class="card center">
+      <h2 class="gold-text">विवाह स्थल</h2>
+      <div class="divider"><span></span>❖<span></span></div>
+      <div class="venue-name gold-text">“एवरेस्ट मैरिज गार्डन”</div>
+      <p>शेखावाटी यूनिवर्सिटी के पास, कटराथल</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/95o56BM9nzqiEKMA6" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        लोकेशन देखें
+      </a>
+      <div class="note">
+        <b style="color:var(--gold2)">नोट :</b> बारात 11 दिसम्बर 2026, शुक्रवार को सायं 5:15 बजे
+        बसावा से एवरेस्ट मैरिज गार्डन, कटराथल आयेगी।
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAMILY ============ -->
+  <section class="reveal">
+    <div class="families"><span class="gold-text">बिंयाला</span><i>❤</i><span class="gold-text">तिवाड़ी</span></div>
+    <div class="divider"><span></span>❁<span></span></div>
+    <div class="fam-grid">
+      <div class="fam wide">
+        <h4>ननिहाल पक्ष</h4>
+        <p><span class="sub">नानीजी - नानाजी</span><br>मंजू देवी - स्व. मुरारीलाल जी शर्मा</p>
+        <p style="margin-top:6px"><span class="sub">मामीजी - मामाजी</span><br>प्रियंका देवी - दिनेश कुमार शर्मा<br>नीलम देवी - अरविन्द कुमार शर्मा</p>
+        <p class="sub" style="margin-top:4px">निवासी : पलथाना</p>
+      </div>
+      <div class="fam"><h4>भैया - भाभी</h4><p>प्रवीण - अनुराधा</p></div>
+      <div class="fam"><h4>भाई बहन</h4><p>नितिन, मोनिका, कृष्णा</p></div>
+      <div class="fam"><h4>फूफा पक्ष</h4><p>कौशल्या देवी - राधाकिशन जी<br>सन्तरा देवी - ताराचन्द जी<br>कमला देवी - मुरारीलाल जी</p></div>
+      <div class="fam"><h4>जंवाई पक्ष</h4><p>सुमन - संदीप जी<br>रंजना - निरंजन जी</p></div>
+      <div class="fam"><h4>मौसी - मौसा पक्ष</h4><p>सुनीता - राकेश जी<br>शशि - बाबूलाल जी</p></div>
+      <div class="fam"><h4>स्वागतकर्ता</h4><p>संजय, सुरेश, वेदप्रकाश, जयप्रकाश, तरूण</p></div>
+      <div class="fam wide"><h4>विशेष आग्रह</h4><p>विनोद, कैलाश, पवन, दिनेश, राजेश, अरविन्द, सुनील शर्मा</p></div>
+      <div class="fam wide"><h4>दर्शनाभिलाषी</h4><p>सोहनलाल, पवन, भंवरलाल, शिवकुमार, रमेश, सुरेश, राजू, विजय, संजय, सुरेन्द्र, विकास, मुकेश, प्रसन्न, शैलेन्द्र, महेन्द्र, श्रीकान्त, लोकेश, सुमित, अमित, प्रीत, मोहित, तन्मय, कार्तिक एवं समस्त बिंयाला परिवार</p></div>
+      <div class="fam wide manuhar"><h4>बाल मनुहार</h4><p class="manuhar-line">“म्हारी दीदी रो ब्याह है, थे भूल मत जाज्यो,<br>लाडू-जलेबी तैयार है, सगळा जरूर आज्यो!” 🥳</p><p>प्रियांशु, शिवकुमार, मेहुल, तनिषा, अंशु, जाह्नवी, तन्मय, मिताली, तमन्ना, खुशी, हर्षिता, पार्थ, अथर्व, काव्या, लड्डू गोपाल</p></div>
+    </div>
+    <div class="request">कृपया महिलाओं का निमंत्रण इसी पत्रिका द्वारा स्वीकार करें।</div>
+  </section>
+
+  <!-- ============ HOSTS ============ -->
+  <section class="reveal">
+    <div class="card center">
+      <h2 class="gold-text">उत्तराकांक्षी</h2>
+      <div class="venue-name gold-text" style="font-size:28px">भंवरलाल शर्मा · बाबूलाल शर्मा</div>
+      <div class="divider"><span></span>✦<span></span></div>
+      <p class="title muted">प्रेषक</p>
+      <p style="font-family:'Rozha One'; font-size:22px">दिनेश कुमार शर्मा · अरविन्द कुमार शर्मा</p>
+      <p class="muted small">मु. पो. : पलथाना, वाया - खुड़ी बड़ी, जिला - सीकर (राज.)</p>
+      <div class="contacts">
+        <a class="call" href="tel:+918209401497"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>82094 01497</a>
+        <a class="call" href="tel:+917014786529"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>70147 86529</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <div class="bye gold-text">आपकी उपस्थिति ही हमारा सौभाग्य</div>
+    <p class="muted small" style="margin-top:6px">✦ नेहा संग कार्तिक · 11.12.2026 ✦</p>
+  </footer>
+</main>
+
+<script>
+  // Mandala petals
+  (function(){
+    var all=document.getElementById('all'), src=document.getElementById('petalset');
+    for(var i=1;i<12;i++){var u=src.cloneNode(true);u.removeAttribute('id');u.setAttribute('transform','rotate('+(i*30)+' 100 100)');all.appendChild(u);}
+    var inner=src.cloneNode(true); inner.removeAttribute('id');
+    for(var j=0;j<8;j++){var c=src.cloneNode(true);c.removeAttribute('id');c.setAttribute('transform','translate(100 100) scale(.5) rotate('+(j*45+15)+') translate(-100 -100)');all.appendChild(c);}
+  })();
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function petalBurst(n){
+    if(reduced) return;
+    var box=document.getElementById('petals');
+    for(var i=0;i<n;i++){
+      (function(i){
+        setTimeout(function(){
+          var p=document.createElement('div');
+          p.className='petal'+(Math.random()<.4?' marigold':'');
+          p.style.left=(Math.random()*100)+'vw';
+          p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+          var dur=5+Math.random()*5;
+          p.style.animationDuration=dur+'s';
+          box.appendChild(p);
+          setTimeout(function(){p.remove()},dur*1000+200);
+        }, i*110);
+      })(i);
+    }
+  }
+
+  document.getElementById('openBtn').addEventListener('click',function(){
+    document.getElementById('intro').classList.add('hide');
+    document.body.style.overflow='';
+    petalBurst(70);
+    setInterval(function(){petalBurst(8)},6000);
+  });
+  document.body.style.overflow='hidden';
+
+  // Reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  // Countdown to Swagat Barat: 11 Dec 2026, 7:15 PM IST
+  var target=new Date('2026-12-11T19:15:00+05:30').getTime();
+  function pad(n){return n<10?'0'+n:n}
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){
+      document.getElementById('countdown').innerHTML='<div class="cd" style="grid-column:1/-1"><b>शुभ विवाह सम्पन्न 🎉</b><span>नवयुगल को ढेरों शुभकामनाएँ</span></div>';
+      document.getElementById('cdNote').style.display='none'; return;
+    }
+    var d=Math.floor(diff/864e5), h=Math.floor(diff%864e5/36e5), m=Math.floor(diff%36e5/6e4), s=Math.floor(diff%6e4/1e3);
+    document.getElementById('cdD').textContent=d;
+    document.getElementById('cdH').textContent=pad(h);
+    document.getElementById('cdM').textContent=pad(m);
+    document.getElementById('cdS').textContent=pad(s);
+  }
+  tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
